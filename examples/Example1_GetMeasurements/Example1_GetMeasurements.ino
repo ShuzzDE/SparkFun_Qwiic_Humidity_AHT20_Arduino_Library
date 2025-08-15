@@ -49,10 +49,14 @@ void loop()
 
     //Print the results
     Serial.print("Temperature: ");
-    Serial.print(temperature, 2);
-    Serial.print(" C\t");
+    Serial.print(temperature/10, 2);
+    Serial.print(".");
+    Serial.print(temperature % 10, 1);
+    Serial.print("°C\t");
     Serial.print("Humidity: ");
-    Serial.print(humidity, 2);
+    Serial.print(humidity / 100, 2);
+    Serial.print(".");
+    Serial.print(humidity % 100, 2);
     Serial.print("% RH");
 
     Serial.println();
