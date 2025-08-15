@@ -205,7 +205,7 @@ bool AHT20::softReset()
 
 /*------------------------- Make Measurements ----------------------------*/
 
-float AHT20::getTemperature()
+int16_t AHT20::getTemperature()
 {
     if (sensorQueried.temperature == true)
     {
@@ -226,7 +226,7 @@ float AHT20::getTemperature()
     }
 
     //From datasheet pg 8
-    float tempCelsius = ((float)sensorData.temperature / 1048576) * 200 - 50;
+    int16_t tempCelsius = (sensorData.temperature * 2000 ) / 1048576 - 500;
 
     //Mark data as old
     sensorQueried.temperature = true;
@@ -234,7 +234,7 @@ float AHT20::getTemperature()
     return tempCelsius;
 }
 
-float AHT20::getHumidity()
+uint16_t AHT20::getHumidity()
 {
     if (sensorQueried.humidity == true)
     {
@@ -255,7 +255,7 @@ float AHT20::getHumidity()
     }
 
     //From datasheet pg 8
-    float relHumidity = ((float)sensorData.humidity / 1048576) * 100;
+    uint16_t relHumidity = (sensorData.humidity * 10000) / 1048576;
 
     //Mark data as old
     sensorQueried.humidity = true;

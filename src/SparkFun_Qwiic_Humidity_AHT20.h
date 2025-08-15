@@ -69,7 +69,7 @@ public:
     bool softReset();          //Restart the sensor system without turning power off and on
 
     //Make measurements
-    float getTemperature(); //Goes through the measurement sequence and returns temperature in degrees celcius
-    float getHumidity();    //Goes through the measurement sequence and returns humidity in % RH
+    int16_t getTemperature(); //Goes through the measurement sequence and returns temperature in degrees celcius
+    uint16_t getHumidity();    //Goes through the measurement sequence and returns humidity in % RH
 };
 #endif
